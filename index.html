@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2026/06/07/12/20260607120338-EDLJXXAH.js" defer></script>
+    
+    <meta charset="UTF-8">
+    <title>Especies en Peligro</title>
+    <style>
+        /* Fuentes amigables */
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600&display=swap');
+
+        :root { --verde: #27ae60; --oscuro: #2c3e50; }
+        
+        body { font-family: 'Poppins', sans-serif; background: #f4f7f6; color: var(--oscuro); margin: 0; }
+        
+        /* Header compacto */
+        header { 
+            background: var(--verde); 
+            color: white; 
+            padding: 25px 20px; 
+            text-align: center; 
+            border-bottom: 5px solid rgba(0,0,0,0.1);
+        }
+        
+        header h1 { 
+            font-family: 'Fredoka One', cursive; 
+            font-size: 3.8rem; 
+            margin: 0; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p { 
+            font-size: 2.2rem; 
+            margin: 8px 0 0 0; 
+            font-style: italic; 
+            color: #e8f8f0; 
+        }
+
+        /* Hero Image con degradado */
+        .hero-container {
+            position: relative;
+            width: 100%;
+            height: 80vh;
+            background-image: url('animales4.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .hero-overlay {
+            width: 100%;
+            padding: 40px 10%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+        }
+
+        .hero-overlay h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3.5rem;
+            color: white;
+            text-transform: uppercase;
+            margin: 0;
+            text-align: left;
+        }
+
+        section { padding: 40px 10%; }
+/* Animación de salto para el título */
+@keyframes saltar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); } /* El título sube 10px y baja */
+}
+
+/* Aplicar la animación al título */
+header h1 {
+    animation: saltar 2s ease-in-out infinite; /* La animación dura 2 segundos y se repite siempre */
+    display: inline-block; /* Necesario para que la transformación funcione bien */
+}
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; }
+        .card { background: white; padding: 20px; border-radius: 15px; transition: transform 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; }
+        .card:hover { transform: scale(1.05); }
+        .card img { width: 100%; height: 160px; object-fit: cover; border-radius: 10px; }
+        
+        .video-container { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin: 30px auto; }
+        iframe { border-radius: 15px; border: 4px solid var(--verde); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        
+        .game-section { background: #e8f8f0; padding: 40px; margin: 20px 10%; border-radius: 20px; border: 2px solid var(--verde); text-align: left; }
+        button { background: var(--verde); color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: 'Poppins', sans-serif; }
+    /* --- ESTILOS DEL MEMORAMA --- */
+.memorama-container { 
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px; /* Aumentamos el espacio entre tarjetas */
+    justify-content: center; 
+    margin: 20px auto; 
+    max-width: 800px; /* Más ancho para permitir tarjetas grandes */
+    padding: 20px; 
+    background: rgba(255, 255, 255, 0.5); 
+    border-radius: 20px; 
+}
+
+.tarjeta { 
+    width: 150px;  /* Cambiado de 100% a un tamaño fijo grande */
+    height: 150px; /* Cambiado de 100px a 150px */
+    position: relative; 
+    cursor: pointer; 
+    transform-style: preserve-3d; 
+    transition: transform 0.6s; 
+    margin: 0 auto; /* Centra la tarjeta */
+}
+.tarjeta:hover { transform: scale(1.05); }
+.tarjeta.girada { transform: rotateY(180deg); }
+.frente, .atras { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; border-radius: 12px; }
+.frente { background: var(--verde); color: white; border: 2px solid white; }
+.atras { background: #fff; border: 2px solid var(--verde); transform: rotateY(180deg); }
+#mensaje-victoria { font-size: 2rem; color: var(--verde); font-family: 'Fredoka One', cursive; margin-top: 20px; display: none; text-align: center; }
+.btn-ver-mas {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 15px;
+    background-color: var(--verde);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+/* Esto ajusta específicamente las imágenes dentro del memorama */
+.atras img {
+    width: 100%;      /* Ocupa el 100% del contenedor .atras */
+    height: 100%;     /* Ocupa el 100% del contenedor .atras */
+    object-fit: cover; /* Recorta la imagen para que llene el cuadrado sin estirarse */
+    border-radius: 12px; /* Mantiene la esquina redondeada */
+    display: block;   /* Elimina espacios no deseados */
+}
+
+/* Aseguramos que el contenedor de la imagen no tenga padding */
+.atras {
+    padding: 0;
+    overflow: hidden; /* Esto es vital: oculta cualquier parte de la imagen que sobresalga */
+}
+.btn-ver-mas:hover {
+    background-color: #219150; /* Un verde un poco más oscuro al pasar el mouse */
+}
+.mi-fondo-video {
+        background-color: #F0FFFF; 
+        border-radius: 20px;      
+        border: 2px solid #27ae60; 
+        flex-wrap: wrap;          
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🛑ANIMALES EN PELIGRO DE EXTINCIÓN🛑</h1>
+    <p>¡Cuidemos a los animales de nuestro planeta!</p>
+</header>
+
+<div class="hero-container">
+    
+    </div>
+</div>
+
+<section>
+   <h1 style="color: #1e8449;">Lista de animales en peligro de extinción</h1>
+<h3>Los animales en peligro de extinción son especies que podrían desaparecer debido a la contaminación, la caza ilegal, la destrucción de sus hábitats y el cambio climático.</h3>
+    <div class="grid">
+        <div class="card"><img src="https://veterinariaelroble.cl/wp-content/uploads/2022/09/Andean-Condor-Flying-thumbnail.jpg"><h3>Cóndor Andino</h3><p>El cóndor andino vive en los Andes. Está en peligro porque la contaminación afecta su hogar.</p><a href="https://avesdeperu.org/condor-andino-amenazas-extincion-conservacion/" target="_blank" class="btn-ver-mas">Ver más...</a></div>
+        <div class="card"><img src="https://www.anipedia.net/imagenes/tigre-de-bengala.jpg"><h3>Tigre de Bengala</h3><p>Es un felino fuerte y veloz. La caza ilegal pone en riesgo su supervivencia..</p><a href="https://www.nationalgeographic.com.es/mundo-animal/conoce-tigre-bengala-fascinante-especie-amenazada_21724" target="_blank" class="btn-ver-mas">Ver más...</a></div>
+        <div class="card"><img src="https://www.telemadrid.es/2023/08/22/noticias/sociedad/_2589950988_42452097_1300x731.jpg"><h3>Elefante Asiático</h3><p>Vive en Asia y es uno de los animales terrestres más grandes del mundo.</p><a href="https://sustainabletravel.org/why-are-asian-elephants-endangered/" target="_blank" class="btn-ver-mas">Ver más...</a></div>
+        <div class="card"><img src="https://www.anipedia.net/imagenes/donde-viven-los-gorilas-de-montana.jpg"><h3>Gorila de Montaña</h3><p>Habita en los bosques de África. Necesita lugares seguros para vivir.</p><a href="https://gorillas.org/about-gorillas/mountain-gorilla/" target="_blank" class="btn-ver-mas">Ver más...</a></div>
+        <div class="card"><img src="https://wwflac.awsassets.panda.org/img/turtles_hero_563115.jpg"><h3>Tortuga Marina</h3><p>Vive en los océanos y puede recorrer grandes distancias nadando.</p><a href="https://www.greenpeace.org/colombia/blog/campanas/oceanos/tortugas-marinas-en-peligro-como-impactan-en-su-supervivencia-la-contaminacion-plastica-y-el-cambio-climatico/" target="_blank" class="btn-ver-mas">Ver más...</a></div>
+        <div class="card"><img src="https://efeverde.com/wp-content/uploads/2022/01/rinoceronte-negro-safari-Republica-Checa-EFEverde.jpg"><h3>Rinoceronte Negro</h3><p>Es un animal muy fuerte, pero la caza ilegal ha disminuido su número.</p><a href="https://www.nationalgeographic.com.es/naturaleza/rinoceronte-negro-se-recupera-ligeramente-gracias-a-esfuerzos-proteccion_15358" target="_blank" class="btn-ver-mas">Ver más...</a></div>
+        <div class="card"><img src="https://content.nationalgeographic.com.es/medio/2024/05/14/orangutan-3_19d1d1ab_240514172318_1280x833.jpg"><h3>Orangután</h3><p>Vive en los árboles de las selvas de Indonesia. La tala de bosques afecta su hogar.</p><a href="https://www.nationalgeographic.com.es/mundo-animal/orangutanes-triste-historia-especie-extincion_22265" target="_blank" class="btn-ver-mas">Ver más...</a></div>
+        <div class="card"><img src="https://www.barrameda.com.ar/wp-content/uploads/2025/09/vaquita-marina.jpg"><h3>Vaquita Marina</h3><p>Es un pequeño mamífero marino que vive en México y está en grave peligro de extinción.</p><a href="https://www.nationalgeographic.com.es/mundo-animal/vaquita-marina-borde-extincion-asi-quedo-ultimo-recuento_22516" target="_blank" class="btn-ver-mas">Ver más...</a></div>
+        <div class="card"><img src="https://cdn.britannica.com/49/144449-050-6F5870A7/Mexican-gray-wolf.jpg"><h3>Lobo Gris</h3><p>El lobo gris vive en manadas y trabaja en equipo con otros lobos. Está en peligro porque cada vez tiene menos lugares seguros para vivir.</p><a href="https://ecologiaverde.elperiodico.com/por-que-esta-en-peligro-de-extincion-el-lobo-gris-mexicano-2615.html" target="_blank" class="btn-ver-mas">Ver más...</a></div>
+        <div class="card"><img src="https://www.aorillasdelpotomac.com/wp-content/uploads/2018/01/oso-polar-en-peligro-de-extincion-1.jpeg"><h3>Oso Polar</h3><p>El oso polar vive en lugares muy fríos y tiene un pelaje blanco que lo protege del frío. Está en peligro porque el hielo donde vive se está derritiendo.</p><a href="https://ecologiaverde.elperiodico.com/el-oso-polar-esta-en-peligro-de-extincion-19.html" target="_blank" class="btn-ver-mas">Ver más...</a></div>
+    </div>
+<!-- Pega aquí el código de la infografía -->
+    <section style="text-align: center; margin: -50px 0;">
+        <h2 style="color: #1e8449;">📊 Infografía: Datos Importantes</h2>
+        <img src="infografia.jpg" alt="Infografía" style="max-width: 100%; height: auto; border-radius: 15px; box-shadow: 0 6px 16px rgba(0,0,0,0.2);">
+    </section>
+</section>
+
+<section>
+    <h2 style="text-align: center; color: #006400;">🎥 Videos de animales en extinción</h2>
+    
+    <div class="mi-fondo-video" style="display: flex; justify-content: center; gap: 20px; padding: 20px;">
+        
+        <div style="text-align: center;">
+            <iframe width="500" height="350" src="https://www.youtube.com/embed/zBEPvOw6o-w"></iframe>
+            <p style="font-weight: bold; color: #1e8449; margin-top: 10px;">Animales en extinción en Perú</p>
+        </div>
+
+        <div style="text-align: center;">
+            <iframe width="500" height="350" src="https://www.youtube.com/embed/O2IfmbfwysM"></iframe>
+            <p style="font-weight: bold; color: #1e8449; margin-top: 10px;">Animales en extinción en el mundo</p>
+        </div>
+        
+    </div>
+</section>
+
+<section class="game-section">
+    <h2>📝 Cuestionario</h2>
+    <p>1. ¿Qué animal vive en las montañas de los Andes?</p>
+    <button onclick="res(1, true)">Cóndor andino</button>
+    <button onclick="res(1, false)">Pingüino</button>
+    <p id="r1"></p>
+ <p>2. ¿Cuál es una causa por la que muchos animales están en peligro de extinción?</p>
+    <button onclick="res(2, true)">La contaminación y la caza ilegal </button>
+    <button onclick="res(2, false)">La protección de la naturaleza</button>
+    <p id="r2"></p>
+    
+    <h2>🖼️ Adivina el animal</h2>
+    <p>Pista: "Soy un felino fuerte y veloz, me llaman de Bengala."</p>
+    <input type="text" id="inp">
+    <button onclick="adivinar()">Comprobar</button>
+    <p id="r3"></p>
+</section>
+
+<script>
+   function res(n, v) {
+        // Esto busca el ID "r" + el número de pregunta (r1, r2, etc.)
+        let idRespuesta = "r" + n; 
+        document.getElementById(idRespuesta).innerHTML = v ? "✅ ¡Correcto!" : "❌ Inténtalo de nuevo.";
+    }
+
+    function adivinar() {
+        let val = document.getElementById("inp").value.toLowerCase();
+        document.getElementById("r3").innerHTML = val.includes("tigre") ? "🎉 ¡Correcto!" : "❌ Casi, intenta de nuevo.";
+    }
+// Lógica Memorama
+    let tarjetasGiradas = [];
+    let parejasEncontradas = 0;
+    const audioCorrecto = new Audio("https://actions.google.com/sounds/v1/ui/positive_generate_beep.ogg");
+    const audioVictoria = new Audio("https://actions.google.com/sounds/v1/events/small_cheer.ogg");
+
+    function girar(t) {
+        if (tarjetasGiradas.length < 2 && !t.classList.contains('girada')) {
+            t.classList.add('girada');
+            tarjetasGiradas.push(t);
+            if (tarjetasGiradas.length === 2) setTimeout(verificar, 800);
+        }
+    }
+
+  function verificar() {
+        if (tarjetasGiradas[0].dataset.animal === tarjetasGiradas[1].dataset.animal) {
+            audioCorrecto.play();
+            parejasEncontradas++;
+            
+            if (parejasEncontradas === 4) {
+                // 1. Mostrar victoria
+                setTimeout(() => { 
+                    audioVictoria.play(); 
+                    document.getElementById('mensaje-victoria').style.display = 'block'; 
+                }, 500);
+
+                // 2. Voltear todo y resetear después de 3 segundos
+                setTimeout(() => {
+                    const todasLasTarjetas = document.querySelectorAll('.tarjeta');
+                    todasLasTarjetas.forEach(t => t.classList.remove('girada'));
+                    
+                    // Ocultar mensaje y resetear contador
+                    document.getElementById('mensaje-victoria').style.display = 'none';
+                    parejasEncontradas = 0;
+                    
+                    // Opcional: Reordenar las tarjetas de nuevo al reiniciar
+                    const container = document.querySelector('.memorama-container');
+                    for (let i = container.children.length; i >= 0; i--) {
+                        container.appendChild(container.children[Math.random() * i | 0]);
+                    }
+                }, 3000); 
+            }
+        } else {
+            // Si falló, las voltea rápido
+            tarjetasGiradas.forEach(t => t.classList.remove('girada'));
+        }
+        tarjetasGiradas = [];
+    }
+
+    window.onload = () => {
+        const container = document.querySelector('.memorama-container');
+        for (let i = container.children.length; i >= 0; i--) {
+            container.appendChild(container.children[Math.random() * i | 0]);
+        }
+    };
+</script>
+<section style="text-align: center;">
+    <h2>🎮 Memorama: ¡Encuentra a los animales!</h2>
+    <div class="memorama-container">
+        <div class="tarjeta" onclick="girar(this)" data-animal="panda"><div class="frente">?</div><div class="atras"><img src="panda.jpg"></div></div>
+        <div class="tarjeta" onclick="girar(this)" data-animal="panda"><div class="frente">?</div><div class="atras"><img src="panda.jpg"></div></div>
+        
+        <div class="tarjeta" onclick="girar(this)" data-animal="tigre"><div class="frente">?</div><div class="atras"><img src="tigre.jpg"></div></div>
+        <div class="tarjeta" onclick="girar(this)" data-animal="tigre"><div class="frente">?</div><div class="atras"><img src="tigre.jpg"></div></div>
+        
+        <div class="tarjeta" onclick="girar(this)" data-animal="elefante"><div class="frente">?</div><div class="atras"><img src="elefante.jpg"></div></div>
+        <div class="tarjeta" onclick="girar(this)" data-animal="elefante"><div class="frente">?</div><div class="atras"><img src="elefante.jpg"></div></div>
+        
+        <div class="tarjeta" onclick="girar(this)" data-animal="tortuga"><div class="frente">?</div><div class="atras"><img src="tortuga.jpg"></div></div>
+        <div class="tarjeta" onclick="girar(this)" data-animal="tortuga"><div class="frente">?</div><div class="atras"><img src="tortuga.jpg"></div></div>
+    </div>
+    <div id="mensaje-victoria">¡EXCELENTE!🌟</div>
+</section>
+<footer style="text-align: center; padding: 10px; margin-top: 30px; background: #2F4F4F; color: white; border-top: 5px solid var(--verde);">
+    <h2 style="font-family: 'Fredoka One', cursive; margin-bottom: 10px;">🐾 Descubriendo el mundo animal con Miss Virginia🌎🐯</h2>
+    <p style="font-size: 1.1rem; opacity: 0.9;">Gracias por proteger a nuestros amigos animales. ¡Nos vemos en la próxima clase!</p>
+    <div style="margin-top: 20px; font-weight: bold; color: var(--verde);">
+        © 2026 Guardianes del Planeta
+    </div>
+</footer>
+
+</body>
+</html>
